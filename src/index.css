@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #020617;
+  --bg-panel: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-hover: #1e293b;
+  --bg-overlay: #0f172a;
+
+  --accent-primary: #3b82f6;
+  --accent-primary-glow: rgba(59, 130, 246, 0.15);
+  --accent-ai: #818cf8;
+
+  --signal-safe: #10b981;
+  --signal-warn: #f59e0b;
+  --signal-breach: #f43f5e;
+  --signal-compliance: #a855f7;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #020617;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Focus ring per design.md */
+.terminal-focus:focus,
+.terminal-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px #3b82f6, 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Subtle institutional scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Custom range slider reset for GuardrailSlider */
+input[type='range'].guardrail-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].guardrail-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #f8fafc;
+  border: 1px solid #020617;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+input[type='range'].guardrail-range:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type='range'].guardrail-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px #3b82f6, 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+input[type='range'].guardrail-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #f8fafc;
+  border: 1px solid #020617;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+

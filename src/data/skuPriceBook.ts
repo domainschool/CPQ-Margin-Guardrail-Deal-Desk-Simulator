@@ -1,0 +1,81 @@
+import type { SkuItem } from '../types/cpq';
+
+export const SKU_PRICE_BOOK: readonly SkuItem[] = [
+  {
+    skuId: 'CORE-ENT',
+    name: 'Core Platform (Enterprise)',
+    shortName: 'Core Enterprise',
+    category: 'Recurring_Software',
+    billingUnit: 'per_seat_month',
+    listPrice: 100,
+    unitCogs: 18,
+    minQty: 25,
+    dependencies: [],
+    description: 'Full enterprise workspace, RBAC, dedicated SLA & API access.',
+  },
+  {
+    skuId: 'CORE-PRO',
+    name: 'Core Platform (Pro)',
+    shortName: 'Core Pro',
+    category: 'Recurring_Software',
+    billingUnit: 'per_seat_month',
+    listPrice: 65,
+    unitCogs: 12,
+    minQty: 10,
+    dependencies: [],
+    description: 'Mid-market platform tier with standard analytics & support.',
+  },
+  {
+    skuId: 'ADDON-AI',
+    name: 'AI Forecasting & Copilot',
+    shortName: 'AI Copilot',
+    category: 'Recurring_AI',
+    billingUnit: 'per_seat_month',
+    listPrice: 30,
+    unitCogs: 12,
+    minQty: 25,
+    dependencies: ['CORE-ENT'],
+    description: 'High-COGS LLM inference & predictive pipeline forecasting.',
+  },
+  {
+    skuId: 'ADDON-SSO',
+    name: 'Enterprise SSO & Audit Logs',
+    shortName: 'SSO & Audit',
+    category: 'Recurring_Software',
+    billingUnit: 'per_seat_month',
+    listPrice: 15,
+    unitCogs: 2,
+    minQty: 25,
+    dependencies: ['CORE-ENT'],
+    description: 'SAML 2.0, SCIM provisioning, and 7-year immutable audit trail.',
+  },
+  {
+    skuId: 'SVC-IMPL',
+    name: 'White-Glove Implementation',
+    shortName: 'Implementation',
+    category: 'One_Time_Services',
+    billingUnit: 'flat_fee',
+    listPrice: 15000,
+    unitCogs: 10500,
+    minQty: 1,
+    dependencies: [],
+    description: 'Dedicated Solutions Engineer onboarding & CRM data migration.',
+  },
+  {
+    skuId: 'SVC-TRAIN',
+    name: 'Dedicated Executive Training',
+    shortName: 'Exec Training',
+    category: 'One_Time_Services',
+    billingUnit: 'flat_fee',
+    listPrice: 5000,
+    unitCogs: 3200,
+    minQty: 1,
+    dependencies: [],
+    description: 'Custom workshops for RevOps, Deal Desk, and sales leadership.',
+  },
+] as const;
+
+export const SKU_BY_ID: ReadonlyMap<string, SkuItem> = new Map(
+  SKU_PRICE_BOOK.map((sku) => [sku.skuId, sku])
+);
+
